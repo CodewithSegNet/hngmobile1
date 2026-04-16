@@ -1,50 +1,118 @@
-# Welcome to your Expo app 👋
+# Smart Utility Toolkit 🛠️
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A premium, feature-rich mobile utility app built with **Expo** and **React Native**. Designed with a sleek dark theme, glassmorphism aesthetics, and smooth animations for a modern, professional experience.
 
-## Get started
+## ✨ Features
 
-1. Install dependencies
+### 🔄 Unit Converter
+- Convert between units across 5 categories: Length, Temperature, Weight, Volume, and Speed
+- Instant real-time conversion with smart number formatting
+- Swap units with animated interaction
 
-   ```bash
-   npm install
-   ```
+### 🧮 Calculator
+- Full-featured scientific calculator
+- Clean, responsive button layout with haptic feedback
+- Expression history and memory support
 
-2. Start the app
+### ⏱️ Stopwatch & Timer
+- Precision stopwatch with lap tracking
+- Countdown timer with preset durations
+- Background-safe timer operation
 
-   ```bash
-   npx expo start
-   ```
+### ✅ Task / Checklist Manager
+- Create, edit, and delete tasks
+- Mark tasks as completed with visual feedback
+- Priority levels (Low, Medium, High) with color coding
+- Filter by All / Active / Completed
+- Progress bar showing completion percentage
+- Clear completed tasks in bulk
+- **Persistent offline storage** via AsyncStorage
 
-In the output, you'll find options to open the app in a
+### 📝 Quick Notes
+- Create and manage notes with rich color coding
+- Search and filter functionality
+- Edit and delete with confirmation dialogs
+- **Persistent offline storage** via AsyncStorage
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 🎨 Design
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- **Dark-first premium theme** with carefully curated color palette
+- **Glassmorphism** card effects with subtle gradients
+- **Smooth animations** powered by `react-native-reanimated`
+- **Consistent design system** using shared Palette, Spacing, and BorderRadius tokens
+- Purple/cyan accent gradient throughout the app
 
-## Get a fresh project
+## 🏗️ Architecture
 
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+app/
+├── _layout.tsx              # Root layout with dark theme
+├── (tabs)/
+│   ├── _layout.tsx          # Tab navigator configuration
+│   ├── index.tsx            # Unit Converter
+│   ├── calculator.tsx       # Calculator
+│   ├── timer.tsx            # Stopwatch & Timer
+│   ├── tasks.tsx            # Task / Checklist Manager
+│   └── notes.tsx            # Quick Notes
+components/                  # Reusable UI components
+constants/
+│   └── theme.ts             # Design system tokens
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 🚀 Getting Started
 
-## Learn more
+### Prerequisites
+- Node.js 18+
+- npm or yarn
+- Expo CLI (`npx expo`)
 
-To learn more about developing your project with Expo, look at the following resources:
+### Installation
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+# Clone the repository
+git clone <repository-url>
+cd hngmobile
 
-## Join the community
+# Install dependencies
+npm install
 
-Join our community of developers creating universal apps.
+# Start the development server
+npx expo start
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### Running on devices
+
+- **iOS Simulator**: Press `i` in the terminal
+- **Android Emulator**: Press `a` in the terminal
+- **Expo Go**: Scan the QR code with the Expo Go app
+- **Development Build**: Follow [Expo docs](https://docs.expo.dev/develop/development-builds/introduction/)
+
+### Building APK
+
+```bash
+# Install EAS CLI
+npm install -g eas-cli
+
+# Build for Android
+eas build --platform android --profile preview
+```
+
+## 🔧 Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Expo SDK 54 | App framework |
+| React Native 0.81 | Cross-platform UI |
+| Expo Router | File-based navigation |
+| React Native Reanimated | Animations |
+| AsyncStorage | Persistent local storage |
+| Expo Linear Gradient | Gradient backgrounds |
+| MaterialCommunityIcons | Icon system |
+
+## 📱 Offline Support
+
+All data (tasks and notes) is persisted locally using `@react-native-async-storage/async-storage`. The app works fully offline with no server dependency.
+
+## 📄 License
+
+This project is private and built as part of the HNG Mobile Development Internship.
